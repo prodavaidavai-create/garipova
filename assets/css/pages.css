@@ -4191,3 +4191,15 @@ button.kb__btn { font-family: inherit; cursor: pointer; }
 .ksocial__list .ksr:nth-child(4) .ksr__ic, .ksocial__list .ksr:nth-child(4):hover .ksr__ic { color: #e1306c; }
 .ksocial__list .ksr:nth-child(5) .ksr__ic, .ksocial__list .ksr:nth-child(5):hover .ksr__ic { color: #1877f2; }
 .ksocial__note { margin-top: 16px; font-size: 13px; line-height: 1.45; opacity: .6; }
+/* текст юридических документов (оферта, политика) */
+.docpage__body { width: 100%; max-width: 860px; margin-top: 16px; text-align: left; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .82); overflow-wrap: anywhere; }
+.docpage__body h2 { margin: 36px 0 12px; font-family: var(--f-head); font-weight: 700; font-size: 22px; line-height: 1.14; text-transform: uppercase; color: #fff; }
+.docpage__body p { margin: 0 0 12px; }
+.docpage__body ul { margin: 0 0 16px; padding-left: 22px; }
+.docpage__body li { margin-bottom: 6px; }
+.docpage__body b { color: #fff; }
+.docpage__lead { font-size: 18px; font-weight: 600; color: #fff; text-align: center; }
+.docpage__req { margin-top: 8px; padding: 20px 24px; border: 1px solid rgba(255, 255, 255, .14); }
+.docpage__req p { margin: 0 0 4px; }
+.docpage__note a { color: inherit; text-decoration: underline; }
+@media (max-width: 760px) { .docpage__body { font-size: 15px; } .docpage__body h2 { font-size: 19px; } .docpage__req { padding: 16px; } }
