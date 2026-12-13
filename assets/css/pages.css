@@ -2349,6 +2349,7 @@ body.is-loading .sphero__sign { opacity: 0; }
 .fb-acad__pay { padding: 8px 14px; background: #f5e6c8; color: #1c0810; font-weight: 700; font-size: 14px; white-space: nowrap; }
 .fb-acad__more { padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, .12); font-family: var(--f-hand); font-size: 24px; color: #f5e6c8; }
 .fb-acad__card { position: relative; padding: 36px; background: #fff; color: #1c0810; }
+.fb-acad__grid > .fb-acad__card { grid-column: 3; } /* список партнёров убран 14.12 */
 .fb-acad__card > img { position: absolute; right: 24px; top: 24px; width: 90px; height: 90px; object-fit: contain; }
 .fb-acad__card h3 { max-width: 220px; font-family: var(--f-head); font-weight: 700; font-size: 28px; line-height: 1.14; text-transform: uppercase; }
 .fb-acad__card > p { margin-top: 10px; max-width: 230px; font-size: 15px; color: #785c67; }
@@ -2464,7 +2465,7 @@ body.is-loading .sphero__sign { opacity: 0; }
 
 @media (max-width: 1100px) {
   .fb-acad__grid { grid-template-columns: 1fr 1fr; }
-  .fb-acad__card { grid-column: 1 / -1; }
+  .fb-acad__grid > .fb-acad__card { grid-column: 1 / -1; }
   .fb-split, .fb-photos { grid-template-columns: 1fr; gap: 40px; }
   .fb-photos__head { position: static; }
   .fb-ways { grid-template-columns: 1fr 1fr; }
