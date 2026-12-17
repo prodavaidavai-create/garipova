@@ -9,38 +9,34 @@ DirectoryIndex index.html
 Options -MultiViews
 RewriteEngine On
 
-# Всегда https и без www
-RewriteCond %{HTTPS} !=on [OR]
+# Всегда https и без www. Сайт стоит за прокси Спринтхоста: %{HTTPS} тут всегда off (будет петля),
+# поэтому смотрим заголовок X-Forwarded-Proto
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://garipova.biz%{REQUEST_URI} [R=301,L]
 
 # Старые адреса нового сайта (до 17.12.2026) -> короткие
-RewriteRule ^index\.(html|php)$ / [R=301,L]
-RewriteRule ^obuchenie\.html$ /assistant-study [R=301,L]
-RewriteRule ^stupen-1\.html$ /step-1 [R=301,L]
-RewriteRule ^stupen-2\.html$ /step-2 [R=301,L]
-RewriteRule ^trudoustrojstvo\.html$ /work [R=301,L]
-RewriteRule ^kurs\.html$ /course [R=301,L]
-RewriteRule ^franshiza\.html$ /franchise [R=301,L]
-RewriteRule ^konsultaciya\.html$ /consultation [R=301,L]
-RewriteRule ^sotrudnichestvo\.html$ /speaking [R=301,L]
-RewriteRule ^knigi\.html$ /books [R=301,L]
-RewriteRule ^otzyvy\.html$ /reviews [R=301,L]
-RewriteRule ^proekty\.html$ /projects [R=301,L]
-RewriteRule ^o-kompanii\.html$ /about [R=301,L]
-RewriteRule ^voprosy\.html$ /questions [R=301,L]
-RewriteRule ^kontakty\.html$ /contacts [R=301,L]
+RewriteRule ^index\.(html|php)$ https://garipova.biz/ [R=301,L]
+RewriteRule ^obuchenie\.html$ https://garipova.biz/assistant-study [R=301,L]
+RewriteRule ^stupen-1\.html$ https://garipova.biz/step-1 [R=301,L]
+RewriteRule ^stupen-2\.html$ https://garipova.biz/step-2 [R=301,L]
+RewriteRule ^trudoustrojstvo\.html$ https://garipova.biz/work [R=301,L]
+RewriteRule ^kurs\.html$ https://garipova.biz/course [R=301,L]
+RewriteRule ^franshiza\.html$ https://garipova.biz/franchise [R=301,L]
+RewriteRule ^konsultaciya\.html$ https://garipova.biz/consultation [R=301,L]
+RewriteRule ^sotrudnichestvo\.html$ https://garipova.biz/speaking [R=301,L]
+RewriteRule ^knigi\.html$ https://garipova.biz/books [R=301,L]
+RewriteRule ^otzyvy\.html$ https://garipova.biz/reviews [R=301,L]
+RewriteRule ^proekty\.html$ https://garipova.biz/projects [R=301,L]
+RewriteRule ^o-kompanii\.html$ https://garipova.biz/about [R=301,L]
+RewriteRule ^voprosy\.html$ https://garipova.biz/questions [R=301,L]
+RewriteRule ^kontakty\.html$ https://garipova.biz/contacts [R=301,L]
 
 # Страницы старого сайта garipova.biz -> новые
-RewriteRule ^forbosses(/.*)?$ /course [R=301,L]
-RewriteRule ^franshiza(/.*)?$ /franchise [R=301,L]
-RewriteRule ^obuchenie_rukovoditeley\.php$ /course [R=301,L]
-RewriteRule ^podbor_personala\.php$ /podbor-personala [R=301,L]
-
-# name.html -> name (короткий адрес); страницы ошибок не трогаем
-RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?]
-RewriteCond %1 !^(403|404|405|500|503)$
-RewriteRule ^ /%1 [R=301,L]
+RewriteRule ^forbosses(/.*)?$ https://garipova.biz/course [R=301,L]
+RewriteRule ^franshiza(/.*)?$ https://garipova.biz/franchise [R=301,L]
+RewriteRule ^obuchenie_rukovoditeley\.php$ https://garipova.biz/course [R=301,L]
+RewriteRule ^podbor_personala\.php$ https://garipova.biz/podbor-personala [R=301,L]
 
 # Короткий адрес -> файл name.html
 RewriteCond %{REQUEST_FILENAME} !-f
