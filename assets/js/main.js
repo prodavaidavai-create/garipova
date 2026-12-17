@@ -860,7 +860,7 @@ window.gpLead = (form, kind) => {
    возврат на уже пройденную страницу обрезает путь до неё ============ */
 (() => {
   const KEY = 'gpTrail';
-  const file = (u) => { try { const p = new URL(u, location.href); return (p.pathname.split('/').pop() || 'index.html'); } catch (e) { return ''; } };
+  const file = (u) => { try { const p = new URL(u, location.href); return (p.pathname.split('/').pop() || './'); } catch (e) { return ''; } };
   const cur = file(location.href);
   const nav = document.querySelector('nav.crumbs');
   const curTitle = nav && nav.querySelector('[aria-current]') ? nav.querySelector('[aria-current]').textContent.trim()
@@ -869,17 +869,17 @@ window.gpLead = (form, kind) => {
   try { trail = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { trail = []; }
   let fromSite = false;
   try { fromSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) { fromSite = false; }
-  if (!fromSite || cur === 'index.html') trail = [];
+  if (!fromSite || cur === './') trail = [];
   const i = trail.findIndex((x) => x.u === cur);
   if (i >= 0) trail = trail.slice(0, i);
-  if (cur !== 'index.html') trail.push({ u: cur, t: curTitle });
+  if (cur !== './') trail.push({ u: cur, t: curTitle });
   trail = trail.slice(-5);
   try { sessionStorage.setItem(KEY, JSON.stringify(trail)); } catch (e) { /* приватный режим – без пути */ }
   if (!nav || trail.length < 2) return;
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const sep = '<span aria-hidden="true">›</span>';
   const prev = trail.slice(0, -1).map((x) => `<a href="${esc(x.u)}">${esc(x.t)}</a>`).join(sep);
-  nav.innerHTML = `<a href="index.html">Главная</a>${sep}${prev}${sep}<span aria-current="page">${esc(curTitle)}</span>`;
+  nav.innerHTML = `<a href="./">Главная</a>${sep}${prev}${sep}<span aria-current="page">${esc(curTitle)}</span>`;
 })();
 
 /* ============ Карточки с 3D-иконкой и чипсами: на телефоне чипсы крупнее и прижаты к иконке слева ============ */

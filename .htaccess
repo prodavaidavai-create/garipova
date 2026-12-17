@@ -4,3 +4,46 @@ ErrorDocument 404 /404.html
 ErrorDocument 405 /405.html
 ErrorDocument 500 /500.html
 ErrorDocument 503 /503.html
+
+DirectoryIndex index.html
+Options -MultiViews
+RewriteEngine On
+
+# Всегда https и без www
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://garipova.biz%{REQUEST_URI} [R=301,L]
+
+# Старые адреса нового сайта (до 17.12.2026) -> короткие
+RewriteRule ^index\.(html|php)$ / [R=301,L]
+RewriteRule ^obuchenie\.html$ /assistant-study [R=301,L]
+RewriteRule ^stupen-1\.html$ /step-1 [R=301,L]
+RewriteRule ^stupen-2\.html$ /step-2 [R=301,L]
+RewriteRule ^trudoustrojstvo\.html$ /work [R=301,L]
+RewriteRule ^kurs\.html$ /course [R=301,L]
+RewriteRule ^franshiza\.html$ /franchise [R=301,L]
+RewriteRule ^konsultaciya\.html$ /consultation [R=301,L]
+RewriteRule ^sotrudnichestvo\.html$ /speaking [R=301,L]
+RewriteRule ^knigi\.html$ /books [R=301,L]
+RewriteRule ^otzyvy\.html$ /reviews [R=301,L]
+RewriteRule ^proekty\.html$ /projects [R=301,L]
+RewriteRule ^o-kompanii\.html$ /about [R=301,L]
+RewriteRule ^voprosy\.html$ /questions [R=301,L]
+RewriteRule ^kontakty\.html$ /contacts [R=301,L]
+
+# Страницы старого сайта garipova.biz -> новые
+RewriteRule ^forbosses(/.*)?$ /course [R=301,L]
+RewriteRule ^franshiza(/.*)?$ /franchise [R=301,L]
+RewriteRule ^obuchenie_rukovoditeley\.php$ /course [R=301,L]
+RewriteRule ^podbor_personala\.php$ /podbor-personala [R=301,L]
+
+# name.html -> name (короткий адрес); страницы ошибок не трогаем
+RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?]
+RewriteCond %1 !^(403|404|405|500|503)$
+RewriteRule ^ /%1 [R=301,L]
+
+# Короткий адрес -> файл name.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/?$ $1.html [L]
