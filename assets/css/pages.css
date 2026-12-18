@@ -4201,6 +4201,12 @@ button.kb__btn { font-family: inherit; cursor: pointer; }
 .docpage__body b { color: #fff; }
 .docpage__lead { font-size: 18px; font-weight: 600; color: #fff; text-align: center; }
 .docpage__edition { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.5); text-align: center; margin-top: -4px; }
+.docpage__goals { display: grid; gap: 12px; margin: 8px 0 16px; }
+.docpage__goal { padding: 18px 22px; border: 1px solid rgba(255, 255, 255, .14); }
+.docpage__goal h3 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #fff; }
+.docpage__goal p { margin: 0 0 6px; }
+.docpage__goal p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) { .docpage__goal { padding: 14px 16px; } }
 .docpage__req { margin-top: 8px; padding: 20px 24px; border: 1px solid rgba(255, 255, 255, .14); }
 .docpage__req p { margin: 0 0 4px; }
 .docpage__note a { color: inherit; text-decoration: underline; }
