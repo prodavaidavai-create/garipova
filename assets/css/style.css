@@ -524,11 +524,13 @@ body.is-loading .hero__content > *, body.is-loading .hero__stats, body.is-loadin
 .seg { display: flex; gap: 2px; }
 .seg button { display: flex; align-items: center; gap: 6px; height: 37px; padding: 0 12px; min-width: 115px; justify-content: center; border: 1px solid var(--c-white-60); font-size: 14px; transition: .25s; }
 .seg button img { width: 18px; height: 18px; }
-.seg button:first-child img { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(0deg, #20b038, #60d66a); padding: 3px; }
+.seg button:first-child img { width: 18px; height: 18px; }
 .seg button.is-active { background: var(--c-light); color: var(--c-bg); border-color: var(--c-light); }
 .form__submit { margin-top: 12px; font-size: 16px; }
 .form__submit.is-sent { --f-bg: var(--pink); --f-b: var(--pink); }
 .form__policy { font-size: 12px; color: var(--c-hint); }
+.form__policy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.form__policy a:hover { opacity: .75; }
 .form__steps { margin-top: 12px; display: grid; gap: 14px; font-size: 14px; }
 .form__steps li { display: grid; grid-template-columns: 68px 1fr; }
 .form__steps .num { font-size: 15px; letter-spacing: 0; }
@@ -2020,3 +2022,11 @@ img[src*="12-rzd"] { transform: scale(.5) !important; }
 .form__done-text { max-width: 420px; }
 .stlesson__form.is-done > :not(.form__done), .stmid__form.is-done > :not(.form__done), .stprog__pdf.is-done > :not(.form__done) { display: none !important; }
 .form__done--mini { display: flex; width: 100%; border-radius: inherit; }
+
+/* Шапка: WhatsApp, Telegram и телефон – одинаковые контурные иконки одного размера (21.12.2026) */
+.header__social, .header__social--wa { width: 20px; height: 20px; background: none; border-radius: 0; }
+.header__social img, .header__social--wa img, .header__phone img { width: 20px; height: 20px; }
+@media (max-width: 760px) {
+  .header__right .header__social, .header__right .header__phone { width: 22px; height: 22px; min-width: 22px; min-height: 22px; margin-right: 18px; justify-content: center; }
+  .header__right .header__social img, .header__right .header__phone img { width: 22px; height: 22px; }
+}

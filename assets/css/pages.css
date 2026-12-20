@@ -4211,3 +4211,8 @@ button.kb__btn { font-family: inherit; cursor: pointer; }
 .docpage__req p { margin: 0 0 4px; }
 .docpage__note a { color: inherit; text-decoration: underline; }
 @media (max-width: 760px) { .docpage__body { font-size: 15px; } .docpage__body h2 { font-size: 19px; } .docpage__req { padding: 16px; } }
+
+/* «Напишите нам»: все три плитки одного вида – цветная плитка и белая контурная иконка (21.12.2026) */
+.wsheet__ic--tg { background: #2AABEE; }
+.wsheet__ic--wa { background: #25D366; }
+.wsheet__ic img, .wsheet__ic--em svg { width: 22px; height: 22px; }

@@ -1031,8 +1031,8 @@ document.addEventListener('click', (e) => {
     + '<div class="wsheet__win" role="dialog" aria-modal="true" aria-labelledby="wsheetT">'
     + '<p class="wsheet__t" id="wsheetT">Напишите нам</p><p class="wsheet__s">Выберите, где удобнее, – ответим за&nbsp;15&nbsp;минут в&nbsp;рабочее время</p>'
     + '<div class="wsheet__apps">'
-    + '<a class="wsheet__app" href="https://t.me/academy_of_assistantsTG" target="_blank" rel="noopener"><span class="wsheet__ic wsheet__ic--tg"><img src="assets/img/telegram.svg" alt=""></span>Telegram</a>'
-    + '<a class="wsheet__app" href="https://wa.me/79688888707" target="_blank" rel="noopener"><span class="wsheet__ic wsheet__ic--wa"><img src="assets/img/whatsapp.svg" alt=""></span>WhatsApp</a>'
+    + '<a class="wsheet__app" href="https://t.me/academy_of_assistantsTG" target="_blank" rel="noopener"><span class="wsheet__ic wsheet__ic--tg"><img src="assets/img/tg-line.svg" alt=""></span>Telegram</a>'
+    + '<a class="wsheet__app" href="https://wa.me/79688888707" target="_blank" rel="noopener"><span class="wsheet__ic wsheet__ic--wa"><img src="assets/img/wa-line.svg" alt=""></span>WhatsApp</a>'
     + '<a class="wsheet__app" href="mailto:info@garipova.biz"><span class="wsheet__ic wsheet__ic--em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>Почта</a>'
     + '</div></div>';
   document.body.appendChild(sh);
